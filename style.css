@@ -63,3 +63,16 @@ footer {
   width: 100%;
   justify-content: center;
 }
+.modfication {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+.desc {
+  display: block;
+  max-width: 100%;
+  max-height: 4em;
+  overflow: auto;
+}
