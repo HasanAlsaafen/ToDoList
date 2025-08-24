@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToDoList app</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>ToDo List</h1>
+      <section class="control">
+        <div class="addDiv">
+          <input type="text" placeholder="Add new task..." />
+          <button class="btn add-btn">Add</button>
+        </div>
+        <div class="search">
+          <input size="40" placeholder="Search tasks.." />
+        </div>
+      </section>
+      <section>
+        <table>
+          <thead>
+            <th>
+              <tr>
+                <td>ID</td>
+                <td>Todo description</td>
+                <td>UserID</td>
+                <td>Status</td>
+                <td>actions</td>
+              </tr>
+            </th>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Lorem ipsum dolor sit amet.</td>
+              <td>25</td>
+              <td>Pending</td>
+              <td>
+                <button class="btn done-btn">Done</button>
+                <button class="btn delete-btn">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+    <footer>
+      <p>Total task: 1</p>
+    </footer>
+  </body>
+  <script src="script.js"></script>
+</html>
