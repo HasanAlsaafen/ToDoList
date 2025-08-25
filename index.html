@@ -11,11 +11,22 @@
       <h1>ToDo List</h1>
       <section class="control">
         <div class="addDiv">
-          <input type="text" placeholder="Add new task..." />
+          <input type="text" placeholder="Add new task... " class="add-text" />
           <button class="btn add-btn">Add</button>
         </div>
         <div class="search">
-          <input size="40" placeholder="Search tasks.." />
+          <div class="search-by-status">
+            <p>By status</p>
+            <select name="completed" id="choose-status">
+              <option value="all">All</option>
+              <option value="true">Done</option>
+              <option value="false">Pedning</option>
+            </select>
+          </div>
+          <div class="search-by-id">
+            <p>By Id</p>
+            <input type="number" min="1" />
+          </div>
         </div>
       </section>
       <section>
@@ -36,6 +47,13 @@
       </section>
     </main>
     <footer></footer>
+    <section class="modal">
+      <h2>Are you Sure you want to delete?</h2>
+      <div class="choose-delete">
+        <button class="btn delete-btn delete-modal">Delete</button>
+        <button class="btn back-btn">Back</button>
+      </div>
+    </section>
   </body>
   <script src="script.js"></script>
 </html>

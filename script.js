@@ -41,13 +41,13 @@ function remove(id) {
 }
 if (todos.length === 0) fetchTodo();
 else renderTodos();
-
-function renderTodos() {
+function renderTodos(list = todos) {
   table.innerHTML = "";
+
   footer.innerHTML = "";
 
   todos = JSON.parse(localStorage.getItem("todos"));
-  for (let todo of todos) {
+  for (let todo of list) {
     let row = document.createElement("tr");
 
     table.appendChild(row);
@@ -84,7 +84,7 @@ function renderTodos() {
     const deleteBtn = document.createElement("button");
     deleteBtn.classList.add("btn", "delete-btn");
     deleteBtn.innerText = "Delete";
-    deleteBtn.addEventListener("click", () => remove(todo.id));
+    deleteBtn.addEventListener("click", () => openModal(todo.id));
 
     buttons.appendChild(doneBtn);
     buttons.appendChild(deleteBtn);
@@ -97,4 +97,66 @@ function renderTodos() {
 
   footer.appendChild(totalTasks);
   body.appendChild(footer);
+}
+const addButton = document.querySelector(".add-btn");
+addButton.addEventListener("click", () => {
+  const addInput = document.querySelector(".add-text");
+  if (addInput.value.trim() != "") {
+    console.log(addInput.innerHTML);
+    let id = todos.reduce(
+      (max, todo) => Math.max(max, todo.id),
+      Number.MIN_SAFE_INTEGER
+    );
+    id++;
+    let temp = {
+      userId: 1,
+      id: id,
+      title: addInput.value,
+      completed: false,
+    };
+    todos.push(temp);
+    localStorage.setItem("todos", JSON.stringify(todos));
+    addInput.value = "";
+    renderTodos();
+  }
+});
+const searchByStatus = document.querySelector(
+  ".search-by-status #choose-status"
+);
+
+searchByStatus.addEventListener("change", (e) => {
+  const status = e.target.value;
+
+  let filteredTodos = todos;
+  if (status === "true") {
+    filteredTodos = todos.filter((t) => t.completed);
+  } else if (status === "false") {
+    filteredTodos = todos.filter((t) => !t.completed);
+  }
+
+  renderTodos(filteredTodos);
+});
+const searchById = document.querySelector(".search-by-id input");
+
+searchById.addEventListener("change", (e) => {
+  const id = e.target.value;
+
+  filteredTodos = todos.filter((t) => t.id == id);
+
+  renderTodos(filteredTodos);
+});
+const modal = document.querySelector(".modal");
+const deleteModal = document.querySelector(".delete-modal");
+const backModal = document.querySelector(".back-btn");
+function openModal(id) {
+  modal.style.display = "flex";
+  deleteModal.addEventListener("click", () => {
+    remove(id);
+
+    renderTodos();
+    modal.style.display = "none";
+  });
+  backModal.addEventListener("click", () => {
+    modal.style.display = "none";
+  });
 }
