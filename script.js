@@ -34,10 +34,8 @@ function undone(id) {
 }
 function remove(id) {
   let filtered = todos.filter((todo) => Number(todo.id) != Number(id));
-  console.log(filtered);
-  console.log(id);
   localStorage.setItem("todos", JSON.stringify(filtered));
-  renderTodos();
+  renderTodos(filtered);
 }
 if (todos.length === 0) fetchTodo();
 else renderTodos();
@@ -54,18 +52,32 @@ function renderTodos(list = todos) {
     let status;
     for (let key in todo) {
       let cell = document.createElement("td");
+
+      if (key === "title") {
+        cell.classList.add("todo-title");
+        cell.dataset.id = todo.id;
+        cell.innerText = todo[key];
+        row.appendChild(cell);
+        continue;
+      }
+
       if (key === "completed") {
         status = todo[key];
         if (todo[key]) {
           cell.innerHTML = "Done";
           row.classList.add("done-task");
-        } else cell.innerHTML = "Pending";
+        } else {
+          cell.innerHTML = "Pending";
+        }
         row.appendChild(cell);
-
         continue;
       }
-      cell.innerText = todo[key];
 
+      if (key === "id") {
+        continue;
+      }
+
+      cell.innerText = todo[key];
       row.appendChild(cell);
     }
 
@@ -92,11 +104,10 @@ function renderTodos(list = todos) {
 
     table.appendChild(row);
   }
-  let totalTasks = document.createElement("p");
+  let totalTasks = document.createElement("h3");
   totalTasks.innerHTML = `Total tasks : ${todos.length}`;
 
   footer.appendChild(totalTasks);
-  body.appendChild(footer);
 }
 const addButton = document.querySelector(".add-btn");
 addButton.addEventListener("click", () => {
@@ -108,43 +119,44 @@ addButton.addEventListener("click", () => {
       Number.MIN_SAFE_INTEGER
     );
     id++;
+
     let temp = {
       userId: 1,
       id: id,
       title: addInput.value,
       completed: false,
     };
+
     todos.push(temp);
     localStorage.setItem("todos", JSON.stringify(todos));
     addInput.value = "";
     renderTodos();
   }
 });
-const searchByStatus = document.querySelector(
-  ".search-by-status #choose-status"
-);
-
-searchByStatus.addEventListener("change", (e) => {
-  const status = e.target.value;
-
-  let filteredTodos = todos;
-  if (status === "true") {
-    filteredTodos = todos.filter((t) => t.completed);
-  } else if (status === "false") {
-    filteredTodos = todos.filter((t) => !t.completed);
-  }
-
+const all = document.querySelector(".all-btn");
+const done = document.querySelector(".done-btn");
+const pending = document.querySelector(".pending-btn");
+all.addEventListener("click", () => {
+  all.classList.add("checked");
+  done.classList.remove("checked");
+  pending.classList.remove("checked");
+  renderTodos();
+});
+done.addEventListener("click", () => {
+  done.classList.add("checked");
+  all.classList.remove("checked");
+  pending.classList.remove("checked");
+  let filteredTodos = todos.filter((t) => t.completed);
   renderTodos(filteredTodos);
 });
-const searchById = document.querySelector(".search-by-id input");
-
-searchById.addEventListener("change", (e) => {
-  const id = e.target.value;
-
-  filteredTodos = todos.filter((t) => t.id == id);
-
+pending.addEventListener("click", () => {
+  pending.classList.add("checked");
+  all.classList.remove("checked");
+  done.classList.remove("checked");
+  let filteredTodos = todos.filter((t) => !t.completed);
   renderTodos(filteredTodos);
 });
+
 const modal = document.querySelector(".modal");
 const deleteModal = document.querySelector(".delete-modal");
 const backModal = document.querySelector(".back-btn");
@@ -152,11 +164,29 @@ function openModal(id) {
   modal.style.display = "flex";
   deleteModal.addEventListener("click", () => {
     remove(id);
+    modal.style.display = "none";
 
     renderTodos();
-    modal.style.display = "none";
   });
   backModal.addEventListener("click", () => {
     modal.style.display = "none";
   });
 }
+const todoTitles = document.querySelectorAll(".todo-title");
+todoTitles.forEach((todoTitle) => {
+  todoTitle.addEventListener("click", () => {
+    todoTitle.setAttribute("contenteditable", "true");
+    todoTitle.focus();
+
+    todoTitle.addEventListener("blur", () => {
+      let newTitle = todoTitle.innerText.trim();
+      let id = todoTitle.dataset.id;
+
+      let todo = todos.find((t) => t.id == id);
+      if (todo) {
+        todo.title = newTitle;
+        localStorage.setItem("todos", JSON.stringify(todos));
+      }
+    });
+  });
+});

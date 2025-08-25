@@ -5,49 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ToDoList app</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Libertinus+Math&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
+
   <body>
     <main class="container">
       <h1>ToDo List</h1>
       <section class="control">
         <div class="addDiv">
-          <input type="text" placeholder="Add new task... " class="add-text" />
+          <input
+            type="text"
+            placeholder="✍️ Add new task..."
+            class="add-text"
+          />
           <button class="btn add-btn">Add</button>
         </div>
         <div class="search">
           <div class="search-by-status">
-            <p>By status</p>
-            <select name="completed" id="choose-status">
-              <option value="all">All</option>
-              <option value="true">Done</option>
-              <option value="false">Pedning</option>
-            </select>
-          </div>
-          <div class="search-by-id">
-            <p>By Id</p>
-            <input type="number" min="1" />
+            <button class="filter checked all-btn">All</button>
+            <button class="filter done-btn">Done</button>
+            <button class="filter pending-btn">Pending</button>
           </div>
         </div>
       </section>
       <section>
         <table>
+          <caption>
+        
+
           <thead>
-            <th>
-              <tr>
-                <td>UserID</td>
-                <td>ID</td>
-                <td>Todo Title</td>
-                <td>Status</td>
-                <td>actions</td>
-              </tr>
-            </th>
+            <tr>
+              <th>UserID</th>
+              <th>Todo Title</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
           </thead>
+
           <tbody></tbody>
         </table>
       </section>
     </main>
     <footer></footer>
-    <section class="modal">
+    <section class="modal overlay">
       <h2>Are you Sure you want to delete?</h2>
       <div class="choose-delete">
         <button class="btn delete-btn delete-modal">Delete</button>
