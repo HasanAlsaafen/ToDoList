@@ -92,8 +92,11 @@ footer {
   display: flex;
   justify-content: center;
   position: fixed;
+  left: 0;
   bottom: 1em;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(77, 62, 62, 0.6);
+  padding: 0.5em;
+  border-radius: 0.4em;
 }
 .modfication {
   display: flex;
@@ -169,4 +172,8 @@ tbody tr:hover {
 }
 .todo-title {
   cursor: text;
+}
+.user-select {
+  padding: 4px;
+  border-radius: 1em;
 }

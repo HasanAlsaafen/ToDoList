@@ -13,19 +13,30 @@
     />
   </head>
 
-  <body>
-    <main class="container">
+  <body class="container">
+    <header>
       <h1>ToDo List</h1>
+    </header>
+    <main class="container">
       <section class="control">
         <div class="addDiv">
-          <input
-            type="text"
-            placeholder="✍️ Add new task..."
-            class="add-text"
-          />
-          <button class="btn add-btn">Add</button>
+          <form action="" method="post" class="add-form">
+            <input
+              type="text"
+              placeholder="✍️ Add new task..."
+              class="add-text"
+            />
+            <select name="UserID" id="user-select" class="user-select">
+              <option value="">Select User</option>
+              <option value="1">User 1</option>
+              <option value="2">User 2</option>
+              <option value="3">User 3</option>
+            </select>
+            <button class="btn add-btn">Add</button>
+          </form>
         </div>
         <div class="search">
+          <input type="text" placeholder="🔍 Search..." class="search-box" />
           <div class="search-by-status">
             <button class="filter checked all-btn">All</button>
             <button class="filter done-btn">Done</button>
@@ -35,9 +46,6 @@
       </section>
       <section>
         <table>
-          <caption>
-        
-
           <thead>
             <tr>
               <th>UserID</th>
@@ -50,15 +58,16 @@
           <tbody></tbody>
         </table>
       </section>
+      <section class="modal overlay">
+        <h2>Are you Sure you want to delete?</h2>
+        <div class="choose-delete">
+          <button class="btn delete-btn delete-modal">Delete</button>
+          <button class="btn back-btn">Back</button>
+        </div>
+      </section>
     </main>
+
     <footer></footer>
-    <section class="modal overlay">
-      <h2>Are you Sure you want to delete?</h2>
-      <div class="choose-delete">
-        <button class="btn delete-btn delete-modal">Delete</button>
-        <button class="btn back-btn">Back</button>
-      </div>
-    </section>
   </body>
   <script src="script.js"></script>
 </html>

@@ -32,9 +32,14 @@ function undone(id) {
   localStorage.setItem("todos", JSON.stringify(todos));
   renderTodos();
 }
-function remove(id) {
+async function remove(id) {
   let filtered = todos.filter((todo) => Number(todo.id) != Number(id));
   localStorage.setItem("todos", JSON.stringify(filtered));
+  await fetch(API.href, {
+    method: "DELETE",
+    headers: { "Content-type": "application/json; charset=UTF-8" },
+    body: JSON.stringify({ id: id }),
+  });
   renderTodos(filtered);
 }
 if (todos.length === 0) fetchTodo();
@@ -110,9 +115,10 @@ function renderTodos(list = todos) {
   footer.appendChild(totalTasks);
 }
 const addButton = document.querySelector(".add-btn");
-addButton.addEventListener("click", () => {
+const userSelect = document.getElementById("user-select");
+addButton.addEventListener("click", async () => {
   const addInput = document.querySelector(".add-text");
-  if (addInput.value.trim() != "") {
+  if (addInput.value.trim() != "" && userSelect.value != "") {
     console.log(addInput.innerHTML);
     let id = todos.reduce(
       (max, todo) => Math.max(max, todo.id),
@@ -121,13 +127,18 @@ addButton.addEventListener("click", () => {
     id++;
 
     let temp = {
-      userId: 1,
+      userId: userSelect.value,
       id: id,
       title: addInput.value,
       completed: false,
     };
 
     todos.push(temp);
+    await fetch(API.href, {
+      method: "POST",
+      headers: { "Content-type": "application/json; charset=UTF-8" },
+      body: JSON.stringify(temp),
+    });
     localStorage.setItem("todos", JSON.stringify(todos));
     addInput.value = "";
     renderTodos();
@@ -174,11 +185,11 @@ function openModal(id) {
 }
 const todoTitles = document.querySelectorAll(".todo-title");
 todoTitles.forEach((todoTitle) => {
-  todoTitle.addEventListener("click", () => {
+  todoTitle.addEventListener("click", async () => {
     todoTitle.setAttribute("contenteditable", "true");
     todoTitle.focus();
 
-    todoTitle.addEventListener("blur", () => {
+    todoTitle.addEventListener("blur", async () => {
       let newTitle = todoTitle.innerText.trim();
       let id = todoTitle.dataset.id;
 
@@ -187,6 +198,23 @@ todoTitles.forEach((todoTitle) => {
         todo.title = newTitle;
         localStorage.setItem("todos", JSON.stringify(todos));
       }
+      await fetch(API.href, {
+        method: "PUT",
+        headers: { "Content-type": "application/json; charset=UTF-8" },
+        body: JSON.stringify({ id: id, title: newTitle }),
+      });
     });
   });
+});
+const form = document.querySelector(".add-form");
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+});
+const searchBox = document.querySelector(".search-box");
+searchBox.addEventListener("input", () => {
+  let searchTerm = searchBox.value.toLowerCase().trim();
+  let filteredTodos = todos.filter((todo) =>
+    todo.title.toLowerCase().includes(searchTerm)
+  );
+  renderTodos(filteredTodos);
 });
